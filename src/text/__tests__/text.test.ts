@@ -145,7 +145,9 @@ test("values and one/many forms fill in", () => {
 });
 
 test("every key renders with sample values and no warning", () => {
-  const sample = { appName: name, count: 2, minutes: 25, hours: 7, time: "5:00", current: 1, total: 3, slept: "6 h", goal: "8 h", duration: "30 m", points: 40, max: 50, maximum: 5, mission: "Maths", sound: "Morning Bell", difficulty: "Easy", version: "1.0" };
+  // Every {value} used anywhere in the file, so a new one never needs a change here.
+  const sample: Record<string, string | number> = { appName: name, count: 2 };
+  for (const [, text] of all) for (const m of text.matchAll(/\{(\w+)\}/g)) sample[m[1]] ??= "5";
   const original = console.warn;
   const seen: string[] = [];
   console.warn = (m: string) => void seen.push(m);

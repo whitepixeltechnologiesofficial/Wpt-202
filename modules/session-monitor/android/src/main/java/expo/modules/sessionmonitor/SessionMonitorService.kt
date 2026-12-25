@@ -111,7 +111,8 @@ class SessionMonitorService : Service() {
       work.post { reachedPlannedEnd() }
       return START_STICKY
     }
-    work.post { if (!ready) begin(plan, fromApp = intent?.action == ACTION_BEGIN) }
+    val fromApp = intent?.action == ACTION_BEGIN
+    work.post { if (!ready || fromApp) begin(plan, fromApp) }
     return START_STICKY
   }
 
@@ -128,6 +129,10 @@ class SessionMonitorService : Service() {
 
   private fun begin(plan: SessionPlan, fromApp: Boolean) {
     ready = true
+    onCall = false
+    awaySince = 0L
+    blockingOff = false
+    frontPackage = ""
     never = NeverBlockResolver.resolve(this)
     blocked = SessionStore.list(this, "blocked")
     allowed = SessionStore.list(this, "allowed")
@@ -282,6 +287,7 @@ class SessionMonitorService : Service() {
     getSystemService(NotificationManager::class.java).cancel(NOTE_LEAVE)
     if (message != null) notify(NOTE_BLOOM, message, sound)
     main.post {
+      if (SessionStore.plan(this)?.over == false) return@post // a new session started meanwhile
       stopForeground(STOP_FOREGROUND_REMOVE)
       stopSelf()
     }

@@ -1,30 +1,33 @@
 {
   "expo": {
-    "name": "Wpt-202",
+    "name": "WPT 202 - A",
     "slug": "Wpt-202",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "infoPlist": {
-        "NSAlarmKitUsageDescription": "So your alarm can ring even in silent mode.",
-        "ITSAppUsesNonExemptEncryption": false
-      }
+        "NSAlarmKitUsageDescription": "So your wake-up alarm can ring, even in silent mode.",
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMotionUsageDescription": "So the shake mission can count your shakes.",
+        "CFBundleAllowMixedLocalizations": false
+      },
+      "userInterfaceStyle": "light"
     },
     "android": {
       "allowBackup": false,
-      "permissions": [
-        "android.permission.SCHEDULE_EXACT_ALARM"
-      ],
+      "permissions": [],
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.WRITE_SETTINGS",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.QUERY_ALL_PACKAGES"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B1020",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -35,13 +38,53 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "expo-router",
       "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#0B1020"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/morning_bell.wav",
+            "./assets/sounds/soft_chimes.wav",
+            "./assets/sounds/birdsong.wav",
+            "./assets/sounds/rising_tone.wav",
+            "./assets/sounds/classic_beep.wav",
+            "./assets/sounds/strong_bell.wav"
+          ],
+          "enableRemoteNotifications": false,
+          "icon": "./assets/notification-icon.png",
+          "color": "#3A7D44"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "So the shake mission can count your shakes."
+        }
+      ],
       "./plugins/withBlockingQueries.js",
-      "./modules/session-monitor/app.plugin.js",
       "./plugins/withBackupRules.js",
       [
         "expo-build-properties",
         {
+          "android": {
+            "minSdkVersion": 29
+          },
           "ios": {
             "deploymentTarget": "26.0"
           }
@@ -52,6 +95,7 @@
       "eas": {
         "projectId": "8936662e-b13d-4bf2-aa57-abc862415dcd"
       }
-    }
+    },
+    "scheme": "wpt202a"
   }
 }

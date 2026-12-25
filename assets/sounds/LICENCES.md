@@ -6,9 +6,9 @@ Format: WAV, mono, 22,050 Hz, 16-bit, 10 seconds each, made to loop. Convert to 
 
 | Name | File | Source link | Licence | Commercial use allowed? |
 |---|---|---|---|---|
-| Morning Bell | morning-bell.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
-| Soft Chimes | soft-chimes.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
+| Morning Bell | morning_bell.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
+| Soft Chimes | soft_chimes.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
 | Birdsong | birdsong.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
-| Rising Tone | rising-tone.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
-| Classic Beep | classic-beep.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
-| Strong Bell | strong-bell.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
+| Rising Tone | rising_tone.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
+| Classic Beep | classic_beep.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |
+| Strong Bell | strong_bell.wav | Original, synthesised for WPT 202 | Original work (project-owned, no third-party licence) | Yes |

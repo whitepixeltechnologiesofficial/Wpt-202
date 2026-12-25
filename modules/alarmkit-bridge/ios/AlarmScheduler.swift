@@ -183,7 +183,7 @@ actor AlarmKitScheduler {
       attributes: attributes,
       stopIntent: StopAlarmIntent(alarmId: alarm.id, systemId: uuid.uuidString),
       secondaryIntent: OpenMissionIntent(alarmId: alarm.id),
-      sound: .named("\(alarm.sound).wav")
+      sound: .named(alarm.sound.replacingOccurrences(of: "-", with: "_") + ".wav")
     )
     _ = try await AlarmManager.shared.schedule(id: uuid, configuration: configuration)
   }

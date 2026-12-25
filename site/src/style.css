@@ -1,17 +1,46 @@
-/* Day theme colours from PRD 8.1. No web fonts, no scripts, no trackers. */
-:root { --bg: #F7F5EF; --text: #1E2430; --accent: #3A7D44; --muted: #55606E; --card: #FFFFFF; --border: #E7E4DC; }
+/* The app's own day and night colours (PRD 8.1). No web fonts, no scripts, no trackers. */
+:root { --paper: #F7F5EF; --ink: #1E2430; --leaf: #3A7D44; --muted: #55606E; --line: #E2DED2; --night: #0B1020; --night-text: #E8ECF5; --night-soft: #A8B0C4; --star: #F5D76E; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
-main, header, footer { max-width: 760px; margin: 0 auto; padding: 24px 20px; }
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 1.3rem; margin: 32px 0 8px; }
-a { color: var(--accent); }
-.lead { font-size: 1.15rem; color: var(--muted); }
-.free { display: inline-block; background: var(--accent); color: #FFFFFF; border-radius: 999px; padding: 4px 14px; font-weight: 700; }
-.features { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-.shots { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
-.shot { aspect-ratio: 9 / 19; background: var(--border); border-radius: 16px; }
-.stores { display: flex; gap: 12px; flex-wrap: wrap; }
-.store { min-width: 160px; min-height: 48px; border: 2px dashed var(--border); border-radius: 12px; }
-footer { color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--border); }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 ui-rounded, "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--leaf); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+
+.hero { background: linear-gradient(#0B1020 0%, #1D2A52 68%, #2F5D50 100%); color: var(--night-text); }
+.hero .wrap { display: grid; gap: 40px; align-items: end; padding-top: 28px; }
+.name { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.name img { width: 44px; height: 44px; border-radius: 11px; }
+.hero h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); margin: 48px 0 12px; letter-spacing: -0.02em; }
+.hero p { font-size: 1.2rem; color: var(--night-soft); margin: 0 0 20px; max-width: 34ch; }
+.free { display: inline-block; background: var(--star); color: var(--night); border-radius: 999px; padding: 6px 18px; font-weight: 700; margin-bottom: 40px; }
+.hero .phone { width: min(300px, 76vw); margin: 0 auto; border-radius: 34px 34px 0 0; overflow: hidden; border: 8px solid #060912; border-bottom: 0; }
+.hero .phone img { aspect-ratio: 590 / 1000; object-fit: cover; object-position: top; }
+
+.feature { display: grid; gap: 24px; align-items: center; padding: 56px 0; border-bottom: 1px solid var(--line); }
+.feature h2 { font-size: 1.9rem; margin: 0 0 10px; }
+.feature p { margin: 0 0 10px; max-width: 46ch; color: var(--muted); }
+.shots { display: flex; gap: 14px; justify-content: center; }
+.shots img { width: min(210px, 42vw); border-radius: 22px; border: 1px solid var(--line); }
+
+.plain { padding: 48px 0; }
+.plain h2 { font-size: 1.5rem; margin: 0 0 8px; }
+.stores { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.stores span { border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 0.95rem; }
+footer .company { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+footer .company img { height: 40px; width: auto; }
+
+.page { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; }
+.page h1 { font-size: 2rem; margin: 24px 0 4px; }
+.page h2 { font-size: 1.2rem; margin: 28px 0 4px; }
+.page p { margin: 6px 0; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+
+@media (min-width: 760px) {
+  .hero .wrap { grid-template-columns: 1.1fr 1fr; }
+  .feature { grid-template-columns: 1fr 1fr; gap: 56px; padding: 72px 0; }
+  .feature.flip .shots { order: -1; }
+}

@@ -12,6 +12,8 @@ class AlarmReceiver : BroadcastReceiver() {
       AlarmScheduler.ACTION_RING -> {
         val id = intent.getStringExtra(AlarmScheduler.EXTRA_ID)
         val alarm = AlarmStore.alarms(context).firstOrNull { it.id == id } ?: return
+        // Already rung a moment ago by a sync: this is the same alarm arriving a second time.
+        if (alarm.nextAt > System.currentTimeMillis() + EARLY_LIMIT_MS) return
         startRinging(context, alarm, alarm.nextAt)
       }
       AlarmScheduler.ACTION_SNOOZE_OVER -> AlarmStore.ring(context)?.let { resume(context, it) }
@@ -19,6 +21,8 @@ class AlarmReceiver : BroadcastReceiver() {
   }
 
   companion object {
+    private const val EARLY_LIMIT_MS = 5_000L
+
     /** SessionMonitor listens for this, so counting and blocking stop at once (architecture 7.9). */
     const val ACTION_ALARM_RINGING = "in.whitepixeltechnologies.wpt202a.ALARM_RINGING"
 
