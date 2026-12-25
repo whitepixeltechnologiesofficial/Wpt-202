@@ -1,5 +1,5 @@
 // S-10 Home: the garden and sky, today at a glance, and the two main actions.
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import { Pressable, ScrollView, View } from 'react-native';

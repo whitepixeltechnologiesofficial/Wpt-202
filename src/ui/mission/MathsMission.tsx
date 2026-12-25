@@ -1,5 +1,5 @@
 /** S-31 Maths mission (FR-AL-19, FR-AL-20) */
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 

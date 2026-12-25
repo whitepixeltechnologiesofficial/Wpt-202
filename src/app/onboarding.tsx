@@ -1,5 +1,5 @@
 // S-01 Welcome, S-02 How it works, S-03 Set your times, then S-05 permissions and S-04 phone setup.
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

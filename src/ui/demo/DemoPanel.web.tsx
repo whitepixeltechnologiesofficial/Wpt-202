@@ -1,5 +1,5 @@
 /** Preview controls: jump through a night in seconds. Shown only on the web preview. */
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -11,6 +11,13 @@ import { AppText, BottomSheet, Chip, SecondaryButton } from '../components';
 import { clockText } from '../format';
 import { useApp } from '../hooks/useApp';
 import { spacing } from '../theme';
+
+/** The preview changes its own address while it runs, so it starts again from where it was opened. */
+function restart(): void {
+  const start = (globalThis as { __previewUrl?: string }).__previewUrl;
+  if (start) window.location.replace(start);
+  else window.location.reload();
+}
 
 export function DemoPanel() {
   const app = useApp();
@@ -48,7 +55,7 @@ export function DemoPanel() {
         {app.home.nextAlarmAt !== null && app.settings.onboarding_done ? <SecondaryButton label={t('demo.toAlarm')} onPress={run(skipToAlarm)} /> : null}
         {app.focus ? <SecondaryButton label={t('demo.finishFocus')} onPress={run(finishFocusNow)} /> : null}
         {!app.focus && !app.night && !app.ring ? <SecondaryButton label={t('demo.sample')} onPress={run(sample)} /> : null}
-        <SecondaryButton label={t(other === 'iphone' ? 'demo.showIphone' : 'demo.showAndroid')} onPress={() => { setPreviewPlatform(other); window.location.reload(); }} />
+        <SecondaryButton label={t(other === 'iphone' ? 'demo.showIphone' : 'demo.showAndroid')} onPress={() => { setPreviewPlatform(other); restart(); }} />
         <SecondaryButton label={t('demo.reset')} onPress={run(deleteEverything)} />
       </BottomSheet>
     </>

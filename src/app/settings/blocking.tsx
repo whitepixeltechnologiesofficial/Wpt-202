@@ -1,5 +1,5 @@
 // S-61 Blocked and allowed apps [Android]
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppState, Image, TextInput, View } from 'react-native';
 

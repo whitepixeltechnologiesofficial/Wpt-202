@@ -103,7 +103,11 @@ export function createPorts(): NativePorts {
         await Linking.openURL(`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
         return true;
       },
-      openUrl: async (url) => void window.open(url, '_blank', 'noopener'),
+      openUrl: async (url) => {
+        const link = document.createElement('a');
+        Object.assign(link, { href: url, target: '_blank', rel: 'noopener' });
+        link.click();
+      },
       copy: async (text) => {
         await navigator.clipboard?.writeText(text).catch(() => undefined);
       },

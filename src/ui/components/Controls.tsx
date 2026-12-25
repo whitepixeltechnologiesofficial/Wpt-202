@@ -1,5 +1,5 @@
 /** Small controls shared by several screens: chips, steppers, list rows, time rows and text links. */
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import React, { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Pressable, TextInput, View } from 'react-native';

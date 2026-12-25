@@ -1,5 +1,5 @@
 // S-33 Alarm list
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, AppState, Platform, Pressable, View } from 'react-native';

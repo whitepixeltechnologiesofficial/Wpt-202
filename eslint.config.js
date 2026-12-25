@@ -24,6 +24,8 @@ module.exports = defineConfig([
   {
     ignores: [
       'dist/*',
+      'dist-preview/**',
+      'site/public/**',
       'android/**',
       'ios/**',
       '.expo/**',
