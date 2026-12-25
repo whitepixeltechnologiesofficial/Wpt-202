@@ -7,6 +7,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as Device from 'expo-device';
 import * as Haptics from 'expo-haptics';
 import { requireOptionalNativeModule } from 'expo-modules-core';
+import { AndroidImportance } from 'expo-notifications';
 import * as Notifications from 'expo-notifications';
 import * as StoreReview from 'expo-store-review';
 import { Linking, Platform } from 'react-native';
@@ -264,8 +265,8 @@ function notifyPort(): NotifyPort {
     handleNotification: async () => ({ shouldShowBanner: false, shouldShowList: false, shouldPlaySound: false, shouldSetBadge: false }),
   });
   if (Platform.OS === 'android') {
-    void Notifications.setNotificationChannelAsync('sessions', { name: t('notifications.channelSessions'), importance: Notifications.AndroidImportance.DEFAULT });
-    void Notifications.setNotificationChannelAsync('reminders', { name: t('notifications.channelReminders'), importance: Notifications.AndroidImportance.DEFAULT });
+    void Notifications.setNotificationChannelAsync('sessions', { name: t('notifications.channelSessions'), importance: AndroidImportance.DEFAULT });
+    void Notifications.setNotificationChannelAsync('reminders', { name: t('notifications.channelReminders'), importance: AndroidImportance.DEFAULT });
   }
   return {
     allowed: async () => (await Notifications.getPermissionsAsync()).granted,

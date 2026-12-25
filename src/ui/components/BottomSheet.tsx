@@ -96,6 +96,9 @@ export function BottomSheet({
           onAccessibilityEscape={onClose}
           style={{
             backgroundColor: colors.surface,
+            width: "100%",
+            maxWidth: 480,
+            alignSelf: "center",
             borderTopLeftRadius: radius.bottomSheet,
             borderTopRightRadius: radius.bottomSheet,
             maxHeight: height * 0.85,
@@ -124,7 +127,7 @@ export function BottomSheet({
               gap: spacing.lg,
             }}
           >
-            <AppText variant="title" accessibilityRole="header">
+            <AppText variant="heading" accessibilityRole="header">
               {title}
             </AppText>
             {children}

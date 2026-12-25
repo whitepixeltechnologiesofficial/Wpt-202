@@ -1,6 +1,6 @@
 /** Draws a list of shapes with Skia (Android and iPhone). The web version is SceneCanvas.web.tsx. */
 import React, { memo, useMemo } from 'react';
-import { Canvas, Group, Paint, Picture, Skia, TileMode, PaintStyle } from '@shopify/react-native-skia';
+import { Canvas, Group, Paint, Picture, Skia, StrokeCap, TileMode, PaintStyle } from '@shopify/react-native-skia';
 import type { SkPicture } from '@shopify/react-native-skia';
 
 import type { Shape } from './shapes';
@@ -32,6 +32,7 @@ function record(shapes: readonly Shape[], width: number, height: number): SkPict
     if (shape.stroke) {
       paint.setStyle(PaintStyle.Stroke);
       paint.setStrokeWidth(shape.strokeWidth ?? 1);
+      if (shape.round) paint.setStrokeCap(StrokeCap.Round);
     }
     canvas.drawPath(path, paint);
   }

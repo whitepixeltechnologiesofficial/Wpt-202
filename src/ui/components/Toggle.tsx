@@ -33,6 +33,8 @@ const TICK_THICKNESS = 2.5;
 export type ToggleProps = {
   /** The words next to the switch. Pass text from t(). */
   label: string;
+  /** The label is still read aloud, but not drawn. */
+  hideLabel?: boolean;
   /** true = on. The screen keeps this value. */
   value: boolean;
   /** Called with the NEW value when the person taps. */
@@ -47,6 +49,7 @@ export type ToggleProps = {
 
 export function Toggle({
   label,
+  hideLabel = false,
   value,
   onValueChange,
   disabled = false,
@@ -83,12 +86,12 @@ export function Toggle({
         style,
       ]}
     >
-      <AppText
+      {hideLabel ? null : <AppText
         variant="body"
         style={[{ flex: 1, paddingRight: spacing.md }, disabled && { color: colors.disabledText }]}
       >
         {label}
-      </AppText>
+      </AppText>}
 
       <View
         // Drawing hidden from screen readers; the parent Pressable handles accessibility.

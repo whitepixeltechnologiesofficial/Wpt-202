@@ -158,8 +158,10 @@ export function evaluateNight(input: NightInput): NightOutcome {
   const counted = buildSegments(startAt, Math.max(startAt, countingEndAt), input.events, rules.passMs);
   const isPickup = (s: PhoneState) =>
     usingPhone(s) && !s.call && !s.pass && !s.overlay && s.front !== 'own' && s.front !== 'allowed';
-  const isUse = (s: PhoneState) =>
-    usingPhone(s) && !s.overlay && (input.platform === 'android' || s.front !== 'own');
+  // Our own app counts as use only when the monitor also reports the screen turning off. Without it,
+  // a phone lying still with the app open would look like a whole night of use.
+  const seesScreen = input.platform === 'android' && input.monitored;
+  const isUse = (s: PhoneState) => usingPhone(s) && !s.overlay && (seesScreen || s.front !== 'own');
   const long = (s: Span) => s.to - s.from > rules.pickupMs;
 
   let pickups = spansWhere(counted, isPickup).filter(long);

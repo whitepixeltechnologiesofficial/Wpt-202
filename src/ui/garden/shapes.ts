@@ -12,6 +12,7 @@ export interface PathShape {
   fill?: string;
   stroke?: string;
   strokeWidth?: number;
+  round?: boolean;
   opacity?: number;
 }
 export interface GradientShape {
@@ -261,7 +262,7 @@ const CONSTELLATIONS: Record<ConstellationId, { points: [number, number][]; line
   lantern: {
     points: [[0.5, 0], [0.5, 0.18], [0.18, 0.34], [0.82, 0.34], [0.12, 0.74], [0.88, 0.74], [0.35, 0.95], [0.65, 0.95], [0.5, 0.58]],
     lines: [[0, 1], [1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 7], [6, 7], [2, 8], [3, 8]],
-    box: [0.72, 0.42, 0.2],
+    box: [0.76, 0.42, 0.2],
   },
   great: {
     points: [[0, 0.9], [0.14, 0.45], [0.26, 0.85], [0.38, 0.2], [0.5, 0.75], [0.62, 0.1], [0.74, 0.8], [0.86, 0.38], [1, 0.88], [0.38, 0.5], [0.62, 0.45]],
@@ -319,6 +320,8 @@ export interface SceneInput {
   stars: readonly SkyStar[];
   constellations: readonly ConstellationId[];
   topInset?: number;
+  bottomInset?: number;
+  moon?: boolean;
 }
 export interface Scene {
   width: number;
@@ -356,9 +359,11 @@ export function buildScene(input: SceneInput): Scene {
       stops: [0, 0.55, 1],
     },
   ];
-  if (night) {
+  if (night && input.moon === false) {
+    // S-21 shows the clock where the moon would be.
+  } else if (night) {
     const r = Math.min(width, height) * 0.055;
-    const mx = width * 0.84;
+    const mx = width * 0.72;
     const my = topInset + height * 0.09;
     still.push(
       { kind: 'path', d: circle(mx, my, r * 2.4), fill: '#F5E9B8', opacity: 0.05 },
@@ -411,7 +416,7 @@ export function buildScene(input: SceneInput): Scene {
         width * (0.05 + 0.9 * random()),
         topInset + unit * 2 + random() * (skyHeight - unit * 4),
       ];
-      const nearMoon = night && Math.hypot(at[0] - width * 0.84, at[1] - topInset - height * 0.09) < Math.min(width, height) * 0.13;
+      const nearMoon = night && Math.hypot(at[0] - width * 0.72, at[1] - topInset - height * 0.09) < Math.min(width, height) * 0.13;
       const nearest = nearMoon ? -0.5 : placed.reduce((m, p) => Math.min(m, (p[0] - at[0]) ** 2 + (p[1] - at[1]) ** 2), Infinity);
       if (nearest > bestDistance) {
         bestDistance = nearest;
@@ -435,7 +440,7 @@ function layoutFlowers(input: SceneInput, horizon: number): Shape[] {
   const count = flowers.length;
   if (count === 0) return [];
   const top = horizon + height * 0.2;
-  const bottom = height * 0.97;
+  const bottom = height * 0.97 - (input.bottomInset ?? 0);
   const usable = width * 0.92;
   const cell = Math.min(MAX_CELL, width * 0.17, Math.sqrt((usable * (bottom - top) * 1.7) / count));
   const columns = Math.max(1, Math.floor(usable / cell));
@@ -460,7 +465,7 @@ function layoutFlowers(input: SceneInput, horizon: number): Shape[] {
     const spec = generateFlower(item.seed, item.plannedMin);
     const r = cell * SIZE[item.bud ? 'small' : spec.sizeClass] * scale;
     const stem = r * 1.75;
-    const footY = Math.min(foot, height * 0.985);
+    const footY = Math.min(foot, bottom + height * 0.015);
     shapes.push({
       kind: 'path',
       d: `M${n(x - r * 0.6)} ${n(footY)}Q${n(x)} ${n(footY - r * 0.16)} ${n(x + r * 0.6)} ${n(footY)}Q${n(x)} ${n(footY + r * 0.16)} ${n(x - r * 0.6)} ${n(footY)}Z`,
@@ -470,4 +475,18 @@ function layoutFlowers(input: SceneInput, horizon: number): Shape[] {
     shapes.push(...(item.bud ? budShapes(item.seed, x, footY - stem, r, stem) : flowerShapes(spec, x, footY - stem, r, stem)));
   });
   return shapes;
+}
+
+/** A progress ring, from the top, clockwise. */
+export function ringShapes(cx: number, cy: number, r: number, width: number, progress: number, track: string, color: string): Shape[] {
+  const p = Math.min(0.9999, Math.max(0, progress));
+  const angle = p * TAU;
+  const x = cx + r * Math.sin(angle);
+  const y = cy - r * Math.cos(angle);
+  return [
+    { kind: 'path', d: circle(cx, cy, r), stroke: track, strokeWidth: width },
+    ...(p > 0
+      ? [{ kind: 'path' as const, d: `M${n(cx)} ${n(cy - r)}A${n(r)} ${n(r)} 0 ${angle > Math.PI ? 1 : 0} 1 ${n(x)} ${n(y)}`, stroke: color, strokeWidth: width, round: true }]
+      : []),
+  ];
 }

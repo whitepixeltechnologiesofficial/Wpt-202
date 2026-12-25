@@ -7,7 +7,6 @@ import {
   clampDuration,
   formatTimeRemaining,
   getFocusStage,
-  SECONDS_PER_MINUTE,
   stepCustomDuration,
 } from '../../src/domain/focus';
 

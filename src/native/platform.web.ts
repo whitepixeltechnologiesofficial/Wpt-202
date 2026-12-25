@@ -6,25 +6,9 @@ import { Asset } from 'expo-asset';
 import { Linking } from 'react-native';
 
 import { clock } from '../services/clock';
+import { previewPlatform } from '../services/previewPlatform';
 import { soundFiles } from './sounds';
 import type { NativePorts } from './types';
-
-const PLATFORM_KEY = 'wpt202a-preview-platform';
-
-export function previewPlatform(): 'android' | 'iphone' {
-  try {
-    return localStorage.getItem(PLATFORM_KEY) === 'iphone' ? 'iphone' : 'android';
-  } catch {
-    return 'android';
-  }
-}
-export function setPreviewPlatform(platform: 'android' | 'iphone'): void {
-  try {
-    localStorage.setItem(PLATFORM_KEY, platform);
-  } catch {
-    // private browsing: the choice lasts until the page is closed
-  }
-}
 
 let audio: HTMLAudioElement | null = null;
 let quietTimer: ReturnType<typeof setTimeout> | undefined;

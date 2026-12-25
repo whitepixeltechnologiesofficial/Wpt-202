@@ -1,7 +1,7 @@
 // A pretend phone for the service tests. It records facts exactly as the native code does.
 import { clock } from '../../src/services/clock';
 import { iso } from '../../src/services/context';
-import { useAdapterForTests } from '../../src/data/db/adapter';
+import { setAdapterForTests } from '../../src/data/db/adapter';
 import { TestSQLiteAdapter } from '../../src/data/db/testAdapter';
 import { runMigrations } from '../../src/data/db';
 import { setPortsForTests } from '../../src/native';
@@ -188,7 +188,7 @@ export async function freshPhone(platform: 'android' | 'iphone', start: string, 
   open?.close();
   open = new TestSQLiteAdapter();
   await runMigrations(open);
-  useAdapterForTests(open);
+  setAdapterForTests(open);
   time = at(start);
   const phone = new Phone(platform, open);
   setPortsForTests(phone.ports());

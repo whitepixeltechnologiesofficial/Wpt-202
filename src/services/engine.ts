@@ -3,7 +3,7 @@
  * app was closed. Every public function runs through `serial`, then publishes a new snapshot.
  */
 import { AppState } from 'react-native';
-import { isOn, rules, switches } from '../../config/rules';
+import { TIME_RULES, isOn, rules, switches } from '../../config/rules';
 import { listAlarms } from '../data/repos/alarms';
 import type { Alarm } from '../data/repos/alarms';
 import { getSettings, saveSettings } from '../data/repos/settings';
@@ -31,7 +31,6 @@ import { computeWakePoint, estimateSleep, nightLengthMin, resolveWakeTime } from
 import { decideStar, sleepDayAlreadyDecided } from '../domain/stars';
 import { catchUpNightStreak, computeFocusStreak, evaluateSleepDay } from '../domain/streaks';
 import { addDays, sleepDayOf } from '../domain/timeBridge';
-import { TIME_RULES } from '../../config/rules';
 import type { WakeResult, StarResult, MorningAnswer } from '../domain/calcTypes';
 import { t } from '../text';
 import * as alarmService from './alarms';
@@ -220,7 +219,11 @@ async function finishFocus(ctx: Context, row: FocusRow, outcome: FocusOutcome): 
     await saveFocus(tx, finished);
     await setFlag(tx, 'focusResult', row.id);
   });
-  if (bloom && AppState.currentState === 'active') ports.device.haptic('success');
+  if (bloom && AppState.currentState === 'active') {
+    ports.device.haptic('success');
+    // FR-FO-06: a gentle sound; the phone's silent switch still wins.
+    if ((await getSettings(db)).session_sound_on) await ports.alarm.previewSound('soft-chimes');
+  }
   await saveFocusStreak(ctx);
 }
 

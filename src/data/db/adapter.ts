@@ -51,6 +51,6 @@ export async function getAdapter(): Promise<DatabaseAdapter> {
 }
 
 /** Tests pass their own in-memory database. */
-export function useAdapterForTests(adapter: DatabaseAdapter | null): void {
+export function setAdapterForTests(adapter: DatabaseAdapter | null): void {
   adapterPromise = adapter ? Promise.resolve(adapter) : null;
 }

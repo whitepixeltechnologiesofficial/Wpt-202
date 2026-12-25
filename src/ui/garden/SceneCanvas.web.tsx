@@ -27,6 +27,7 @@ function Draw({ shapes, prefix }: { shapes: readonly Shape[]; prefix: string }) 
             fill={shape.stroke ? 'none' : shape.fill}
             stroke={shape.stroke}
             strokeWidth={shape.strokeWidth}
+            strokeLinecap={shape.round ? 'round' : undefined}
             opacity={shape.opacity}
           />
         ),

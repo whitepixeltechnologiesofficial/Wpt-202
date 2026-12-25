@@ -13,6 +13,19 @@
  */
 export const en = {
   common: {
+    am: "am",
+    pm: "pm",
+    timeOfDay: "{hour}:{minute} {half}",
+    hoursOnly: "{hours} h",
+    edit: "Edit",
+    working: "One moment",
+    startFailed: "The app could not start. Close it and open it again.",
+    dayLong: { sun: "Sunday", mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday" },
+    month: { m1: "January", m2: "February", m3: "March", m4: "April", m5: "May", m6: "June", m7: "July", m8: "August", m9: "September", m10: "October", m11: "November", m12: "December" },
+    today: "Today",
+    yesterday: "Yesterday",
+    dateShort: "{weekday}, {day} {month}",
+    monthYear: "{month} {year}",
     back: "Back", // PROPOSED
     close: "Close",
     cancel: "Cancel", // PROPOSED
@@ -36,13 +49,6 @@ export const en = {
   // Bottom tabs (PRD 7.1)
   nav: { home: "Home", history: "History", alarms: "Alarms", settings: "Settings" },
 
-  // Developer-only tools
-  developer: {
-    devTools: "Developer tools", // DEV ONLY, never in a store build
-    sessionMonitorTestTools: "Session monitor test tools",
-    gardenTest: "FC-6 Garden Test",
-    openGardenTest: "Open FC-6 Garden Test",
-  },
 
   // ---- S-01 to S-05 -------------------------------------------------------
   onboarding: {
@@ -249,6 +255,16 @@ export const en = {
 
   // ---- S-10 Home -----------------------------------------------------------
   home: {
+    seasons: "Past seasons",
+    sceneLabel: "Your garden and sky this month: {flowers} flowers and {stars} stars",
+    goalProgress: "{done} of {goal} min",
+    firstNight: "Tonight you can collect your first star.",
+    lastNightSummary: "{sleep} (estimate) · score {score}",
+    phoneSetupCard: "Finish phone setup",
+    phoneSetupDescription: "A few settings keep your alarm ringing on this phone.",
+    dismiss: "Not now",
+    todayAt: "{time}",
+    alarmOff: "Off",
     title: "Home",
     subtitle: "Grow flowers by day. Collect stars by night.",
     focusToday: "Focus today", // PROPOSED label for "today's focus minutes"
@@ -261,14 +277,6 @@ export const en = {
     blockingSetup: "Set up",
     blockingSetupHint: "Opens app blocking setup",
     scoreEstimateLabel: "Sleep score (estimate)",
-    morningReportTitle: "Morning Report (S-40)",
-    morningReportSubtitle: "Sleep summary and star reveal",
-    focusSetupTitle: "Focus Setup (S-11)",
-    focusSetupSubtitle: "Choose duration and start session",
-    nightModeTitle: "Night Mode (S-21)",
-    nightModeSubtitle: "Night session in progress",
-    appBlockingTitle: "App Blocking Setup (S-61)",
-    appBlockingSubtitle: "Choose apps to block during focus and sleep",
     nextAlarm: "Next alarm",
     nightStreak: "Night streak",
     streak: "{count} nights", // PROPOSED
@@ -283,18 +291,15 @@ export const en = {
 
   // ---- S-11 to S-16 Focus --------------------------------------------------
   focus: {
-    setupScreenTitle: "Focus Setup",
+    labelTitle: "What for? (optional)",
+    rare: "A rare one: two layers of petals.",
+    minutesDone: "{count} minutes of focus",
+    progressLabel: "{stage}, {percent} percent grown",
+    away: "Come back within 10 seconds.",
     setupSubtitle: "Choose how long you want to focus.",
     decreaseDuration: "Decrease focus duration",
     increaseDuration: "Increase focus duration",
     minutes: "minutes",
-    runScreenTitle: "Focus in Progress",
-    runMessage: "Stay focused. You are doing great.",
-    complete: "Complete Focus",
-    resultScreenTitle: "Focus Completed",
-    resultSubtitle: "Great job. You completed your focus session.",
-    rewardStar: "⭐ +1 Star",
-    resultHome: "Back to Home",
     // S-11 Focus setup
     setupTitle: "Focus", // PROPOSED
     howLong: "How long?", // W2 design pack S-11
@@ -302,7 +307,6 @@ export const en = {
     blockingCount: "Blocking: {count} apps", // PRD FR-FO-02 "Blocking: N apps"
     blockingCountOne: "Blocking: {count} app",
     blockingEdit: "Edit", // PROPOSED ("an edit link")
-    blockingHint: "App blocking list can be configured in Settings.",
     stepperLess: "Less time",
     stepperMore: "More time",
     labelStudy: "Study",
@@ -316,8 +320,6 @@ export const en = {
     timeLeft: "{time} left", // PROPOSED
     growing: "Your flower is growing", // W2 design pack S-12
     passUsed: "Pass used", // W2 design pack S-12
-    devSpeedUp: "x60 (dev)", // W2 design pack S-12
-    devSpeedUpActive: "x60 (ON)",
     stageSeed: "Seed", stageSprout: "Sprout", stageBud: "Bud", stageBloom: "Bloom", // PRD FR-FO-05 stage names
     takePass: "Take a pass", // PRD FR-FO-04
     giveUp: "Give up",
@@ -356,11 +358,20 @@ export const en = {
 
   // ---- S-20 to S-22 Night --------------------------------------------------
   night: {
+    lateBody: "You can still start a normal night. Your bedtime stays the same.",
+    napBody: "A nap keeps your phone quiet for up to 4 hours.",
+    passUsed: "Night pass used",
+    backToNight: "Back to your night",
+    backToNap: "Back to your nap",
+    napTitle: "Nap in progress",
+    napAwakeBody: "End your nap now?",
+    napAwakeConfirm: "End nap",
+    noAlarmDue: "No alarm",
+    since: "Since {time}",
     // S-20
     outsideTitle: "Outside night window", // PRD 7.2 screen name
     outsideBody: "It's outside your night window.", // PRD 17 S20
     startNap: "Start as a nap (no star)", // PRD FR-NI-02
-    changeBedtime: "Change bedtime",
     // Screen rule: in the late-start period S-20 shows "Start my night anyway", "Start as a nap (no star)" and "Cancel".
     // At other times it shows only "Start as a nap (no star)" and "Cancel".
     startAnyway: "Start my night anyway",
@@ -407,6 +418,16 @@ export const en = {
 
   // ---- S-31 / S-32 Missions ------------------------------------------------
   mission: {
+    protectedTitle: "Complete the mission to save",
+    mathsKey: "Number {digit}",
+    mathsDelete: "Delete last number",
+    answerLabel: "Your answer",
+    newProblem: "Here's a fresh one.",
+    owed: "Your alarm has stopped. Finish its mission to complete your wake-up.",
+    skip: "Skip the mission",
+    cancelChange: "Keep the alarm as it is",
+    shakeHint: "Hold on tight and shake your phone.",
+    noSensor: "This device can't feel shakes. Use maths instead.",
     mathsTitle: "Solve to stop the alarm", // PROPOSED
     mathsProgress: "Problem {current} of {total}", // PROPOSED
     mathsCheck: "Check", // PROPOSED
@@ -419,6 +440,13 @@ export const en = {
 
   // ---- S-33 / S-34 Alarms --------------------------------------------------
   alarmList: {
+    nextRing: "Rings in {duration}",
+    skipping: "Skipping the next ring",
+    skip: "Skip next",
+    unskip: "Don't skip",
+    weekdays: "Weekdays",
+    weekends: "Weekends",
+    permissionOff: "Alarms are off. Allow alarms so yours can ring.",
     title: "Alarms",
     add: "Add alarm", // PRD FR-AL-01
     empty: "No alarms yet. Add one to wake up on time.", // PROPOSED
@@ -453,6 +481,12 @@ export const en = {
     limitReachedMessage: "You can create a maximum of {count} alarms.",
   },
   alarmEdit: {
+    shakes: "{count} shakes",
+    fewer: "Fewer problems",
+    more: "More problems",
+    repeatDay: "Repeat on {day}",
+    limitMessage: "You can have up to 5 alarms.",
+    onceHint: "No days chosen: it rings once.",
     title: "Edit alarm", // PROPOSED
     titleNew: "New alarm", // PROPOSED
     time: "Time", // field names from PRD FR-AL-02
@@ -516,48 +550,18 @@ export const en = {
     minuteDown: "Decrease minute", // PROPOSED
   },
 
-  // ---- Component gallery (G3, developer-only screen) -----------------------
-  devGallery: {
-    screenTitle: "Component gallery", // PROPOSED
-    devOnly: "Developer tool. Users never see this screen.", // PROPOSED
-    nightSwitch: "Night theme", // PROPOSED
-    bothSwitch: "Show Day and Night together", // PROPOSED
-    dayHeading: "Day theme", // PROPOSED
-    nightHeading: "Night theme", // PROPOSED
-    sectionText: "Text styles", // PROPOSED
-    sectionButtons: "Buttons", // PROPOSED
-    sectionCard: "Card", // PROPOSED
-    sectionToggle: "Toggle", // PROPOSED
-    sectionTime: "Time picker", // PROPOSED
-    sectionBanner: "Banner", // PROPOSED
-    sectionSheet: "Bottom sheet", // PROPOSED
-    sampleDisplay: "Display: big headline", // PROPOSED
-    sampleTitle: "Title: screen title", // PROPOSED
-    sampleHeading: "Heading: section heading", // PROPOSED
-    sampleBody: "Body: normal reading text in Nunito.", // PROPOSED
-    sampleBodyStrong: "Body strong: emphasised text", // PROPOSED
-    sampleSmall: "Small: compact secondary text", // PROPOSED
-    sampleCaption: "Caption: hints and small notes", // PROPOSED
-    sampleButton: "Button: label style", // PROPOSED
-    sampleTimer: "00:25:00", // PROPOSED
-    primary: "Primary button", // PROPOSED
-    primaryDisabled: "Primary, disabled", // PROPOSED
-    secondary: "Secondary button", // PROPOSED
-    secondaryDisabled: "Secondary, disabled", // PROPOSED
-    continueBtn: "Continue", // PROPOSED
-    cardTitle: "Card title", // PROPOSED
-    cardBody: "A card groups related things on a surface.", // PROPOSED
-    toggleOff: "Toggle, off", // PROPOSED
-    toggleOn: "Toggle, on", // PROPOSED
-    toggleDisabled: "Toggle, on and disabled", // PROPOSED
-    timeValue: "Chosen time: {time}", // PROPOSED
-    fixPressed: "Fix pressed {count} times", // PROPOSED
-    fixPressedOne: "Fix pressed once", // PROPOSED
-    openSheet: "Open permission sheet", // PROPOSED
-  },
 
   // ---- S-40 to S-42 Morning ------------------------------------------------
   report: {
+    starLabel: "Star",
+    noAlarm: "No alarm",
+    allFull: "Everything on track.",
+    ofGoal: "Goal {goal}",
+    detailsHint: "Shows how the score was worked out",
+    garden: "Your garden and sky",
+    adLabel: "Advertisement",
+    napSentence: "Naps are for resting. They don't change your score or streak.",
+    readOnly: "From your history",
     title: "Morning report",
     scoreLabel: "Sleep score (estimate)", // PRD 17
     starFull: "A new star tonight.", // PROPOSED
@@ -581,6 +585,13 @@ export const en = {
     napDuration: "Nap: {duration}", // PROPOSED (a nap length is measured, not estimated)
   },
   reportDetails: {
+    correctIntro: "Change these if the estimate is wrong. Your star stays the same.",
+    correctFailed: "The wake time must be after the fall-asleep time.",
+    corrected: "You corrected these times.",
+    scoreParts: "How the score adds up",
+    noAlarmScaled: "No alarm was used, so the other three parts make up the full 100.",
+    during: "{from} to {to}",
+    started: "Night started",
     title: "Night details", // PROPOSED
     duration: "Duration", // score parts, PRD 11.2
     regularity: "Regularity",
@@ -616,6 +627,11 @@ export const en = {
 
   // ---- S-50 History ----------------------------------------------------------
   history: {
+    scoreShort: "Score {score}",
+    days: "{count} days",
+    daysOne: "{count} day",
+    noNight: "No night",
+    openReport: "Opens this night's report",
     title: "History",
     empty: "Your week will appear here.",
     loading: "Loading history",
@@ -645,7 +661,15 @@ export const en = {
   },
 
   // ---- S-70 Celebration and constellations -----------------------------------
-  celebration: { keepGoing: "Keep going" },
+  celebration: {
+    title: "New constellation",
+    body: "{count} stars collected. Look up: {name} now shines in your sky, every month.", keepGoing: "Keep going" },
+  // ---- S-51 Seasons album -----------------------------------------------------
+  album: {
+    title: "Past seasons",
+    empty: "When a new month begins, this month's garden is kept here.",
+    summary: "{flowers} flowers · {stars} stars",
+  },
   constellation: { sprout: "The Sprout", lantern: "The Lantern", great: "The Great Garden" },
 
   // ---- Notifications (PRD 9.11) --------------------------------------------
@@ -668,6 +692,15 @@ export const en = {
 
   // ---- S-60 Settings: section names ------------------------------------------
   settings: {
+    nightSleepHint: "Bedtime, sleep goal, reminder",
+    focusHint: "Length, daily goal, sound",
+    alarmsHint: "Your alarms and default wake-up time",
+    blockingHint: "Choose which apps rest",
+    phoneSetupHint: "Keep alarms ringing on this phone",
+    privacyHint: "Your data stays on your phone",
+    helpHint: "Questions and feedback",
+    aboutHint: "Version and contact",
+    notificationsOff: "Reminders and leave messages are off.",
     title: "Settings",
     subtitle: "Manage your app preferences here.",
     nightSleep: "Night and sleep",
@@ -682,6 +715,12 @@ export const en = {
   },
   // ---- S-62 Night and sleep ---------------------------------------------------
   nightSettings: {
+    title: "Night and sleep",
+    windowNote: "You can start your night between {from} and {to}.",
+    bedtimeNote: "Bedtime and the night window always move together.",
+    less: "Less",
+    more: "More",
+    nextSession: "Changes apply from your next night.",
     bedtime: "Bedtime",
     windowStart: "Night window start",
     sleepGoal: "Sleep goal",
@@ -693,6 +732,9 @@ export const en = {
   },
   // ---- S-63 Focus -------------------------------------------------------------
   focusSettings: {
+    title: "Focus",
+    goalOff: "Off",
+    soundHint: "A gentle sound when your flower blooms.",
     defaultLength: "Default length",
     dailyGoal: "Daily focus goal",
     sessionSound: "Session sound",
@@ -703,6 +745,15 @@ export const en = {
   },
   // ---- S-61 Blocked and allowed apps (Android only) ----------------------------
   blocking: {
+    title: "App blocking",
+    intro: "Chosen apps show a calm resting screen during focus and nights. Calls, the clock and Settings always work.",
+    allowedHint: "Allowed apps never interrupt focus and never count at night.",
+    usage: "Usage access",
+    overlay: "Display over other apps",
+    empty: "No apps found.",
+    count: "{count} chosen",
+    allow: "Allow",
+    lost: "Blocking stopped because a permission was removed.",
     focusList: "Focus list",
     nightList: "Night list",
     sameList: "Use the same list for both",
@@ -716,6 +767,31 @@ export const en = {
   },
   // ---- S-64 Privacy and data ---------------------------------------------------
   privacy: {
+    title: "Privacy and data",
+    crashSoon: "Crash reports are not connected in this build. Your choice is saved.",
+    adsSoon: "Ads are not connected in this build.",
+    deleteFinal: "Yes, delete it all",
+    deleteWarning: "Your garden, sky, alarms and settings will be gone.",
+    policyTitle: "Privacy policy",
+    termsTitle: "Terms of use",
+    policy1Title: "What stays on your phone",
+    policy1: "Your focus sessions, nights, alarms, streaks and settings are stored only on your phone. There is no account and no company server. The app's data is left out of phone backups.",
+    policy2Title: "What the app can see",
+    policy2: "On Android, if you allow it, the app sees which app is open, never what is inside it. It is used only to rest the apps you choose and to count phone use at night. App names are never stored in your history. The app never uses your microphone, camera, contacts, location or files.",
+    policy3Title: "What we receive",
+    policy3: "Nothing, unless you email us. An email contains only what you can see and edit before sending.",
+    policy4Title: "Ads and crash reports",
+    policy4: "The app is free. A released version may show one ad a day on the morning report and may send anonymous crash reports, which you can switch off. We will update this policy before either is switched on.",
+    policy5Title: "Deleting your data",
+    policy5: "Settings, Privacy and data, Delete all data removes everything at once. Uninstalling the app does the same.",
+    terms1Title: "A free app",
+    terms1: "The app is free to use. There are no purchases or subscriptions.",
+    terms2Title: "Not a medical app",
+    terms2: "Sleep times and scores are estimates based on when you use your phone. They are not a medical measurement and must not be used to make health decisions.",
+    terms3Title: "Your alarm",
+    terms3: "Alarms depend on your phone's settings, battery and volume. For anything you cannot miss, please set a second alarm.",
+    terms4Title: "Contact",
+    terms4: "Write to us any time with a question about these terms.",
     adConsent: "Ad consent",
     crashReports: "Crash reports",
     policy: "Privacy policy",
@@ -727,6 +803,9 @@ export const en = {
   },
   // ---- S-65 Help and FAQ -------------------------------------------------------
   help: {
+    title: "Help",
+    feedbackHint: "Opens your email app. You can edit everything before sending.",
+    copied: "Address copied",
     faqTitle: "FAQ",
     sendFeedback: "Send feedback",
     copy: "Copy",
@@ -766,6 +845,9 @@ export const en = {
   },
   // ---- S-66 About --------------------------------------------------------------
   about: {
+    madeBy: "Made by {company}",
+    logoLabel: "{company} logo",
+    licencesBody: "This app is built with open-source software, including React Native, Expo, React and Skia (MIT and BSD licences) and the Nunito font (SIL Open Font License). Alarm sounds, flowers and constellations are our own work.",
     title: "About", // PROPOSED (S-66: name, version, licences, email, website)
     version: "Version {version}", // PROPOSED
     licences: "Open-source licences", // PROPOSED
@@ -780,5 +862,23 @@ export const en = {
     risingTone: "Rising Tone", // PROPOSED
     classicBeep: "Classic Beep", // PROPOSED
     strongBell: "Strong Bell", // PROPOSED
+  },
+  // ---- Web preview controls. Never part of the phone app. ---------------------
+  demo: {
+    open: "Preview controls",
+    title: "Preview controls",
+    intro: "Only in this preview. Move time forward to try a whole night in seconds.",
+    now: "Preview time: {time}",
+    plusMinute: "+1 min",
+    plusTen: "+10 min",
+    plusHour: "+1 hour",
+    toBedtime: "Go to bedtime",
+    toAlarm: "Go to next alarm",
+    finishFocus: "Finish the focus session",
+    sample: "Fill with 6 weeks of sample data",
+    reset: "Start again from the first screen",
+    showAndroid: "Show as Android",
+    showIphone: "Show as iPhone",
+    close: "Close",
   },
 } as const;

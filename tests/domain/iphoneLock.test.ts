@@ -22,6 +22,12 @@ test('AC-FO-1 on iPhone: locked throughout gives a bloom', () => {
   expect(result.endAt).toBe(25 * MIN);
 });
 
+test('a night with the app left open and no monitor is not a night of phone use', () => {
+  const result = evaluateNight(night({ platform: 'android', monitored: false, events: [] }));
+  expect(result.use).toHaveLength(0);
+  expect(result.pickups).toHaveLength(0);
+});
+
 test('AC-NI-12: closed by the system mid-night asks S-42, also when opened after the alarm', () => {
   for (const at of [8 * HOUR + 2 * MIN, 5 * HOUR]) {
     const result = evaluateNight(night({ events: [{ at: 1000, type: 'leave' }, { at: 1400, type: 'lock' }, { at, type: 'cold_start' }] }));
