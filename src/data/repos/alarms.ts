@@ -19,6 +19,8 @@ export interface Alarm {
   snoozes_used: number;
   next_trigger_at: string | null;
   skip_next: boolean;
+  /** Rings up to this moment are skipped ("Skip next alarm"). */
+  skip_until?: string | null;
 }
 
 interface AlarmRow {
@@ -36,6 +38,7 @@ interface AlarmRow {
   snoozes_used: number;
   next_trigger_at: string | null;
   skip_next: number;
+  skip_until?: string | null;
 }
 
 function fromRow(row: AlarmRow): Alarm | null {
@@ -190,8 +193,8 @@ export async function saveAlarm(
     `INSERT INTO alarms (
       id, time, repeat_days, label, enabled, mission_type,
       level, count, sound, vibration, snooze_on, snoozes_used,
-      next_trigger_at, skip_next
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      next_trigger_at, skip_next, skip_until
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       time = excluded.time,
       repeat_days = excluded.repeat_days,
@@ -205,7 +208,8 @@ export async function saveAlarm(
       snooze_on = excluded.snooze_on,
       snoozes_used = excluded.snoozes_used,
       next_trigger_at = excluded.next_trigger_at,
-      skip_next = excluded.skip_next`,
+      skip_next = excluded.skip_next,
+      skip_until = excluded.skip_until`,
     [
       alarm.id,
       alarm.time,
@@ -221,6 +225,7 @@ export async function saveAlarm(
       alarm.snoozes_used,
       alarm.next_trigger_at,
       Number(alarm.skip_next),
+      alarm.skip_until ?? null,
     ],
   );
 }

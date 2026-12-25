@@ -1,5 +1,5 @@
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const INITIAL_SCHEMA = `
 CREATE TABLE IF NOT EXISTS settings (
@@ -8,11 +8,11 @@ CREATE TABLE IF NOT EXISTS settings (
   window_start TEXT NOT NULL DEFAULT '19:00',
   default_wake_time TEXT NOT NULL DEFAULT '07:00',
   sleep_goal_min INTEGER NOT NULL DEFAULT 480,
-  allowance_min INTEGER NOT NULL DEFAULT 60,
+  allowance_min INTEGER NOT NULL DEFAULT 15,
   reminder_on INTEGER NOT NULL DEFAULT 1,
   reminder_offset_min INTEGER NOT NULL DEFAULT 15,
   default_focus_min INTEGER NOT NULL DEFAULT 25,
-  focus_goal_min INTEGER NOT NULL DEFAULT 60,
+  focus_goal_min INTEGER NOT NULL DEFAULT 0,
   session_sound_on INTEGER NOT NULL DEFAULT 1,
   crash_reports_on INTEGER NOT NULL DEFAULT 1,
   same_block_list INTEGER NOT NULL DEFAULT 1,

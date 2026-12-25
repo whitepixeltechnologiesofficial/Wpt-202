@@ -190,7 +190,7 @@ describe('Local SQLite database', () => {
       const schemaVersion = await db.all<{ user_version: number }>(
         'PRAGMA user_version;',
       );
-      expect(schemaVersion[0]?.user_version).toBe(2);
+      expect(schemaVersion[0]?.user_version).toBe(3);
     } finally {
       db.close();
     }

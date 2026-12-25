@@ -28,11 +28,11 @@ const DEFAULT_SETTINGS: AppSettings = {
   window_start: '19:00',
   default_wake_time: '07:00',
   sleep_goal_min: 480,
-  allowance_min: 60,
+  allowance_min: rules.score.fallingAsleepAllowanceDefaultMinutes,
   reminder_on: true,
   reminder_offset_min: 15,
   default_focus_min: 25,
-  focus_goal_min: 60,
+  focus_goal_min: 0, // 0 = no daily goal (FR-FO-17, FR-HM-08 "if on")
   session_sound_on: true,
   crash_reports_on: true,
   same_block_list: true,

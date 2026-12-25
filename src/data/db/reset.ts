@@ -3,6 +3,8 @@ import { getDatabase } from './index';
 import type { DatabaseAdapter } from './adapter';
 
 const TABLES_TO_CLEAR = [
+  'alarm_rings',
+  'app_flags',
   'phone_use',
   'device_events',
   'focus_sessions',
@@ -26,6 +28,5 @@ export async function deleteAllData(
     }
   });
 
-  // TODO: cancel native alarms after the alarm scheduler is implemented.
-  // TODO: clear native stores and reset native ad consent after those integrations exist.
+  // Alarms, native stores and notifications are cleared by services/deleteAll.ts.
 }

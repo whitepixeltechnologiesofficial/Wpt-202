@@ -5,12 +5,9 @@ import { rules } from '../../config/rules';
 import { colors } from '../../src/ui/theme/tokens';
 import {
   clampDuration,
-  DEV_SPEED_MULTIPLIER,
   formatTimeRemaining,
   getFocusStage,
-  getLastUsedFocusDuration,
   SECONDS_PER_MINUTE,
-  setLastUsedFocusDuration,
   stepCustomDuration,
 } from '../../src/domain/focus';
 
@@ -85,38 +82,9 @@ describe('custom duration limits and stepper (FR-FO-01, FR-FO-13)', () => {
   });
 });
 
-describe('developer speed-up calculations (FR-FO-14)', () => {
-  test('DEV_SPEED_MULTIPLIER accelerates timer by 60x', () => {
-    expect(DEV_SPEED_MULTIPLIER).toBe(60);
-    expect(SECONDS_PER_MINUTE).toBe(60);
-
-    // In 1 real second at 60x speed, 60 focus seconds (1 focus minute) elapse
-    const realSecondsElapsed = 1;
-    const focusSecondsElapsed = realSecondsElapsed * DEV_SPEED_MULTIPLIER;
-    expect(focusSecondsElapsed).toBe(60);
-
-    // 25 minutes (1500 seconds) elapses in exactly 25 real seconds
-    const totalFocusSeconds = 25 * SECONDS_PER_MINUTE;
-    const realTimeNeededSeconds = totalFocusSeconds / DEV_SPEED_MULTIPLIER;
-    expect(realTimeNeededSeconds).toBe(25);
-  });
-});
-
-describe('last-used duration memory and clamping (FR-FO-01)', () => {
+describe('clamping (FR-FO-01)', () => {
   test('defaults to first preset (25 min)', () => {
     expect(rules.focus.presetsMinutes[0]).toBe(25);
-  });
-
-  test('remembers and restores updated duration', () => {
-    setLastUsedFocusDuration(45);
-    expect(getLastUsedFocusDuration()).toBe(45);
-
-    setLastUsedFocusDuration(35);
-    expect(getLastUsedFocusDuration()).toBe(35);
-
-    // Reset back to default
-    setLastUsedFocusDuration(rules.focus.presetsMinutes[0]);
-    expect(getLastUsedFocusDuration()).toBe(25);
   });
 
   test('clamps custom duration to [10, 120] range', () => {
@@ -127,9 +95,7 @@ describe('last-used duration memory and clamping (FR-FO-01)', () => {
     expect(clampDuration(150)).toBe(120);
   });
 
-  test('rules config defines dummyBlockedAppsCount and stageThresholds', () => {
-    expect(rules.focus.dummyBlockedAppsCount).toBe(4);
-    expect(rules.focus.devSpeedMultiplier).toBe(60);
+  test('rules config defines stageThresholds', () => {
     expect(rules.focus.stageThresholds).toEqual({
       seedMax: 0.25,
       sproutMax: 0.50,

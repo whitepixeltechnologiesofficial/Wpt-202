@@ -1,3 +1,5 @@
+process.env.TZ = 'Asia/Kolkata'; // tests write times as an Indian user would see them
+
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
@@ -9,10 +11,7 @@ module.exports = {
     '<rootDir>/src/domain/gardenLayout.test.ts',
     '<rootDir>/src/text/__tests__/',
   ],
-  transform: {
-    '^.+\\.tsx?$': ['ts-jest', {
-      tsconfig: 'tsconfig.json',
-    }],
-  },
+  moduleNameMapper: { '^react-native$': '<rootDir>/tests/stubs/react-native.ts' },
+  transform: { '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.json' }] },
   clearMocks: true,
 };

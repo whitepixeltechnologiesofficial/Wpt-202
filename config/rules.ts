@@ -18,11 +18,7 @@ export const rules = {
     customStepMinutes: 5,
     minimumMinutes: 10,
 
-    // Requested by Golf for the focus screens.
-    dummyBlockedAppsCount: 4,
-    // Requested by Golf for the focus screens; dev builds only.
-    devSpeedMultiplier: 60,
-    // Requested by Golf for the focus screens.
+    // FR-FO-05: seed, sprout, bud, bloom
     stageThresholds: {
       seedMax: 0.25,
       sproutMax: 0.50,
@@ -110,9 +106,16 @@ export const rules = {
     // Tech Architecture 11.1: shake mission levels
     shakeLevels: [20, 50, 100],
 
-    // Placeholder values: set in a later sprint, PO approval
-    shakeStrengthThreshold: 0, // set in a later sprint, PO approval
-    lowVolumeLevelPercent: 0, // set in a later sprint, PO approval
+    // FR-AL-20: a new problem after this many wrong tries
+    mathsMaxWrongTries: 3,
+    // FR-AL-22: "Can't shake? Solve maths instead"
+    shakeFallback: { level: 2, count: 3 },
+
+    // PROPOSED, to be tuned on real phones and approved by the Product Owner
+    shakeStrengthThreshold: 1.8, // size of the movement in g; lying still is 1
+    shakeMinimumGapMs: 180, // one shake cannot count twice
+    lowVolumeLevelPercent: 25, // FR-AL-31: warn at or below this alarm volume
+    ringingVolumeFloorPercent: 60, // FR-AL-09: raised to at least this while ringing
   },
 
   score: {
@@ -149,6 +152,12 @@ export const rules = {
 
     // Tech Architecture 11.1: reminder limits
     maximumRemindersPerDay: 2,
+    reminderDaysAhead: 5,
+
+    // FR-FO-17: daily focus goal (minutes)
+    focusGoalMinMinutes: 30,
+    focusGoalMaxMinutes: 480,
+    focusGoalStepMinutes: 30,
     bedtimeReminderOffsetsMinutes: [0, 15, 30],
     bedtimeReminderDefaultOffsetMinutes: 15,
   },

@@ -10,7 +10,7 @@ export interface DatabaseAdapter {
   transaction<T>(work: (transaction: DatabaseAdapter) => Promise<T>): Promise<T>;
 }
 
-class ExpoSQLiteAdapter implements DatabaseAdapter {
+export class ExpoSQLiteAdapter implements DatabaseAdapter {
   constructor(private readonly db: SQLiteDatabase) {}
 
   async exec(sql: string): Promise<void> {
@@ -30,13 +30,6 @@ class ExpoSQLiteAdapter implements DatabaseAdapter {
   ): Promise<T> {
     let result!: T;
 
-    if (process.env.EXPO_OS === 'web') {
-      await this.db.withTransactionAsync(async () => {
-        result = await work(this);
-      });
-      return result;
-    }
-
     await this.db.withExclusiveTransactionAsync(async (transaction) => {
       result = await work(new ExpoSQLiteAdapter(transaction));
     });
@@ -48,18 +41,16 @@ class ExpoSQLiteAdapter implements DatabaseAdapter {
 let adapterPromise: Promise<DatabaseAdapter> | null = null;
 
 export async function getAdapter(): Promise<DatabaseAdapter> {
-  if (!adapterPromise) {
-    adapterPromise = (async () => {
-      const SQLite = await import('expo-sqlite');
-      // TODO (Sprint 2): confirm a custom Application Support directory on iOS.
-      const db = await SQLite.openDatabaseAsync('wpt-data.db');
-      await db.execAsync('PRAGMA foreign_keys = ON;');
-      return new ExpoSQLiteAdapter(db);
-    })().catch((error) => {
+  adapterPromise ??= import('./open')
+    .then(({ openDatabase }) => openDatabase())
+    .catch((error: unknown) => {
       adapterPromise = null;
       throw error;
     });
-  }
-
   return adapterPromise;
+}
+
+/** Tests pass their own in-memory database. */
+export function useAdapterForTests(adapter: DatabaseAdapter | null): void {
+  adapterPromise = adapter ? Promise.resolve(adapter) : null;
 }

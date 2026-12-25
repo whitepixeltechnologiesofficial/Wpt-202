@@ -11,17 +11,6 @@ import { rules } from '../../config/rules';
 export type FocusStage = 'seed' | 'sprout' | 'bud' | 'bloom';
 
 export const SECONDS_PER_MINUTE = 60;
-export const DEV_SPEED_MULTIPLIER = rules.focus.devSpeedMultiplier;
-
-let lastUsedDuration: number = rules.focus.presetsMinutes[0];
-
-export function getLastUsedFocusDuration(): number {
-  return lastUsedDuration;
-}
-
-export function setLastUsedFocusDuration(minutes: number): void {
-  lastUsedDuration = clampDuration(minutes);
-}
 
 export function clampDuration(
   minutes: number,

@@ -39,7 +39,7 @@ describe('Alarm repository', () => {
     await saveAlarm(alarm, db);
 
     await expect(listAlarms(db)).resolves.toEqual([
-      { ...alarm, repeat_days: [1, 3, 5] },
+      { ...alarm, repeat_days: [1, 3, 5], skip_until: null },
     ]);
 
     const storedRows = await db.all<{ repeat_days: string }>(
@@ -136,7 +136,7 @@ describe('Alarm repository', () => {
     };
 
     await expect(saveAlarm(alarm, db)).resolves.toBeUndefined();
-    await expect(listAlarms(db)).resolves.toEqual([alarm]);
+    await expect(listAlarms(db)).resolves.toEqual([{ ...alarm, skip_until: null }]);
   });
 
   it('rejects invalid mission and sound values', async () => {

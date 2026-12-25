@@ -393,6 +393,10 @@ export const en = {
   // ---- S-30 Alarm ringing --------------------------------------------------
   // Android uses these on our own screen. iPhone sends the three "ios" words to Apple's alarm system.
   alarmRinging: {
+    missionMaths: "Mission: {count} maths problems",
+    missionMathsOne: "Mission: {count} maths problem",
+    missionShake: "Mission: {count} shakes",
+    snoozedUntil: "Snoozed until {time}",
     title: "Alarm", // PROPOSED
     startMission: "Start mission", // PRD FR-AL-10
     snooze: "Snooze ({count} left)", // PRD FR-AL-10 "Snooze (N left)"
@@ -738,7 +742,7 @@ export const en = {
       "On Android, the apps you choose show a calm \"resting\" screen when opened during focus or night. Phone, emergency calls, clock, Settings and the home screen always stay open. It needs the permissions the app asks for.",
     faq4: "What counts as using my phone at night?",
     faq4Answer:
-      "On Android, it counts when you use an app that isn't allowed,for more than 30 seconds in a row. On iPhone, it counts when you leave the app for more than 30 seconds. Calls, the alarm and its mission, the app itself, allowed apps (Android), locking your phone and passes never count.",
+      "On Android, it counts when you use an app that isn't allowed, for more than 30 seconds in a row. On iPhone, it counts when you leave the app for more than 30 seconds. Calls, the alarm and its mission, the app itself, allowed apps (Android), locking your phone and passes never count.",
     faq5: "What is a pass?",
     faq5Answer:
       "A pass lets you step away without losing your session. In focus, you get one pass of up to 3 minutes; your timer pauses. At night, you get one pass of up to 5 minutes; nothing you do in that time counts as phone use.",
@@ -757,6 +761,7 @@ export const en = {
     faq10: "Is my data private, and how do I delete it?",
     faq10Answer:
       "Yes. Your data stays on your phone. No account is needed, nothing is backed up elsewhere, and nothing is sent to us unless you choose to email. To delete it, open Settings → Privacy and data → \"Delete all data\" and confirm twice.",
+    feedbackBody: "\n\n\nApp version: {version}\nPhone system: {os}\nPhone model: {model}",
     feedbackSubject: "{appName} feedback", // PRD FR-SU-02 (the app name is allowed here; passed from config/app.ts)
   },
   // ---- S-66 About --------------------------------------------------------------
