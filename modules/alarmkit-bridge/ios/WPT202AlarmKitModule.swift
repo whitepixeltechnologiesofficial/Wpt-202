@@ -1,132 +1,48 @@
-
-import ExpoModulesCore
 import AlarmKit
-import SwiftUI
-struct EmptyAlarmMetadata: AlarmMetadata {
-}
+import ExpoModulesCore
 
+/// The JavaScript side is AlarmKitModule in src/native/platform.ts.
 public class WPT202AlarmKitModule: Module {
-
   public func definition() -> ModuleDefinition {
-
     Name("WPT202AlarmKit")
 
-    Function("isAlarmKitAvailable") {
-      if #available(iOS 26.0, *) {
-        return true
-      } else {
-        return false
-      }
+    AsyncFunction("requestPermission") { () async -> Bool in
+      let state = try? await AlarmManager.shared.requestAuthorization()
+      return state == .authorized
     }
 
-    AsyncFunction("requestAlarmPermission") { () async throws -> Bool in
-      if #available(iOS 26.0, *) {
-        let manager = AlarmManager.shared
-        let state = try await manager.requestAuthorization()
-        return state == .authorized
-      } else {
-        return false
-      }
+    Function("allowed") { () -> Bool in
+      AlarmManager.shared.authorizationState == .authorized
     }
 
-    AsyncFunction("scheduleAlarm") {
-      (hour: Int, minute: Int, repeatDays: [String]) async throws -> String in
+    AsyncFunction("sync") { (alarms: String, texts: [String: String]) async throws in
+      let list = try JSONDecoder().decode([AppAlarm].self, from: Data(alarms.utf8))
+      try await AlarmKitScheduler.shared.sync(list, texts: texts)
+    }
 
-      guard #available(iOS 26.0, *) else {
-        throw NSError(
-          domain: "WPT202AlarmKit",
-          code: 1,
-          userInfo: [
-            NSLocalizedDescriptionKey: "AlarmKit requires iOS 26 or newer."
-          ]
-        )
-      }
+    AsyncFunction("snooze") { (alarm: String, until: Double, texts: [String: String]) async throws in
+      let item = try JSONDecoder().decode(AppAlarm.self, from: Data(alarm.utf8))
+      try await AlarmKitScheduler.shared.snooze(item, until: until, texts: texts)
+    }
 
-      guard (0...23).contains(hour),
-            (0...59).contains(minute) else {
-        throw NSError(
-          domain: "WPT202AlarmKit",
-          code: 2,
-          userInfo: [
-            NSLocalizedDescriptionKey: "Invalid alarm time."
-          ]
-        )
-      }
+    AsyncFunction("stop") { (alarmId: String) async in
+      await AlarmKitScheduler.shared.stop(alarmId)
+    }
 
-      let manager = AlarmManager.shared
+    AsyncFunction("clear") { () async in
+      await AlarmKitScheduler.shared.clear()
+    }
 
-      let authorization = try await manager.requestAuthorization()
+    Function("ringingIds") { () -> [String] in
+      AlarmKitScheduler.ringingAlarmIds()
+    }
 
-      guard authorization == .authorized else {
-        throw NSError(
-          domain: "WPT202AlarmKit",
-          code: 3,
-          userInfo: [
-            NSLocalizedDescriptionKey: "Alarm permission denied."
-          ]
-        )
-      }
+    Function("facts") { () -> String in
+      AlarmBook.factsJson()
+    }
 
-      let dayMap: [String: Locale.Weekday] = [
-        "Sun": .sunday,
-        "Mon": .monday,
-        "Tue": .tuesday,
-        "Wed": .wednesday,
-        "Thu": .thursday,
-        "Fri": .friday,
-        "Sat": .saturday
-      ]
-
-      let weekdays = repeatDays.compactMap { dayMap[$0] }
-
-      guard weekdays.count == repeatDays.count else {
-        throw NSError(
-          domain: "WPT202AlarmKit",
-          code: 4,
-          userInfo: [
-            NSLocalizedDescriptionKey: "Invalid repeat days."
-          ]
-        )
-      }
-
-      let recurrence: Alarm.Schedule.Relative.Recurrence =
-        weekdays.isEmpty ? .never : .weekly(weekdays)
-
-      let schedule = Alarm.Schedule.relative(
-        .init(
-          time: .init(hour: hour, minute: minute),
-          repeats: recurrence
-        )
-      )
-
-      let attributes = AlarmAttributes<EmptyAlarmMetadata>(
-        presentation: AlarmPresentation(
-          alert: AlarmPresentation.Alert(
-            title: "WPT202 Alarm",
-            stopButton: AlarmButton(
-              text: "Stop",
-              textColor: .white,
-              systemImageName: "stop.circle"
-            )
-          )
-        ),
-        tintColor: .orange
-      )
-
-      let configuration = AlarmManager.AlarmConfiguration.alarm(
-        schedule: schedule,
-        attributes: attributes,
-        stopIntent: nil
-      )
-
-      let alarmID = UUID()
-
-      _ = try await manager.schedule(
-        id: alarmID,
-        configuration: configuration
-      )
-
-      return alarmID.uuidString
+    Function("acknowledge") { (seq: Int) in
+      AlarmBook.acknowledge(seq)
     }
   }
 }

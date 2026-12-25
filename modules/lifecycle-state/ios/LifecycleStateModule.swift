@@ -1,122 +1,35 @@
-
+import CallKit
 import ExpoModulesCore
-import UIKit
+import Foundation
 
+/// Small facts only iOS knows. The JavaScript side is LifecycleModule in src/native/platform.ts.
 public class LifecycleStateModule: Module {
-
-  private var observers: [NSObjectProtocol] = []
-  private var lastEvent = "none"
-  private var previousSessionInterrupted = false
-  private var leaveTime: TimeInterval = 0
-  private var lockSignalDelay: TimeInterval = 0
+  private let calls = CXCallObserver()
 
   public func definition() -> ModuleDefinition {
-
     Name("LifecycleState")
 
-    OnCreate {
-
-        self.previousSessionInterrupted =
-    SessionMarker.wasPreviousSessionInterrupted()
-
-let previousSessionInterrupted =
-    SessionMarker.wasPreviousSessionInterrupted()
-
-print(
-    "WPT202 FC-8: Previous session interrupted = \(previousSessionInterrupted)"
-)
-
-SessionMarker.markSessionStarted()
-
-      let center = NotificationCenter.default
-
-      // App becomes inactive
-      let inactive = center.addObserver(
-        forName: UIApplication.willResignActiveNotification,
-        object: nil,
-        queue: .main
-      ) { [weak self] _ in
-        self?.lastEvent = "inactive"
-        self?.leaveTime =
-          ProcessInfo.processInfo.systemUptime
-
-        print("WPT202: App became inactive")
-      }
-
-      // iPhone lock signal
-      let lockSignal = center.addObserver(
-        forName: UIApplication.protectedDataWillBecomeUnavailableNotification,
-        object: nil,
-        queue: .main
-      ) { [weak self] _ in
-
-        guard let self = self else { return }
-
-        self.lastEvent = "lock"
-
-        if self.leaveTime > 0 {
-          self.lockSignalDelay =
-            ProcessInfo.processInfo.systemUptime
-            - self.leaveTime
-
-          print(
-            "WPT202 FC-2: Lock delay = \(self.lockSignalDelay) seconds"
-          )
-        }
-
-        print("WPT202 FC-2: Lock signal detected")
-      }
-
-      // App enters background
-      let background = center.addObserver(
-        forName: UIApplication.didEnterBackgroundNotification,
-        object: nil,
-        queue: .main
-      ) { [weak self] _ in
-        self?.lastEvent = "background"
-        print("WPT202: App entered background")
-      }
-
-      // App becomes active again
-      let active = center.addObserver(
-        forName: UIApplication.didBecomeActiveNotification,
-        object: nil,
-        queue: .main
-      ) { [weak self] _ in
-        self?.lastEvent = "active"
-        print("WPT202: App became active")
-      }
-
-      self.observers = [
-        inactive,
-        lockSignal,
-        background,
-        active
-      ]
+    // Keeps counting while the phone sleeps, and changing the time does not move it (PRD 9.3).
+    Function("steadyClock") { () -> Double in
+      Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000
     }
 
-    OnDestroy {
-      for observer in self.observers {
-        NotificationCenter.default.removeObserver(observer)
-      }
-      self.observers.removeAll()
+    // Tells only THAT there is a call. It never says who is calling.
+    Function("callActive") { [weak self] () -> Bool in
+      self?.calls.calls.contains { !$0.hasEnded } ?? false
     }
 
-    
-Function("getPreviousSessionInterrupted") {
-    return self.previousSessionInterrupted
-}
-
-Function("getPreviousSessionInterrupted") {
-    return SessionMarker.wasPreviousSessionInterrupted()
-}
-
-    Function("getLastEvent") {
-      return self.lastEvent
-    }
-
-    Function("getLockSignalDelay") {
-      return self.lockSignalDelay
+    // The database folder. It is left out of iCloud and computer backups (FR-PR-08).
+    Function("dataDirectory") { () throws -> String in
+      var folder = try FileManager.default
+        .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        .appendingPathComponent("wpt-data", isDirectory: true)
+      let database = folder.appendingPathComponent("db", isDirectory: true)
+      try FileManager.default.createDirectory(at: database, withIntermediateDirectories: true)
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      try folder.setResourceValues(values)
+      return database.path
     }
   }
 }

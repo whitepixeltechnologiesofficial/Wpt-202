@@ -1,149 +1,74 @@
-
 package expo.modules.alarmengine
 
+import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
+/** The JavaScript side is AlarmEngineModule in src/native/platform.ts. */
 class AlarmEngineModule : Module() {
+  private val context: Context
+    get() = requireNotNull(appContext.reactContext) { "The app context is not available yet" }
 
-    private val context: Context
-        get() = requireNotNull(appContext.reactContext)
+  override fun definition() = ModuleDefinition {
+    Name("AlarmEngine")
 
-    override fun definition() = ModuleDefinition {
-
-        Name("AlarmEngine")
-
-        Function("configure") {
-            texts: Map<String, Any?>,
-            rampStartPercent: Int,
-            rampEndPercent: Int,
-            rampSeconds: Int ->
-
-            AlarmEngineConfig.saveTexts(context, texts)
-
-            AlarmEngineConfig.saveRamp(
-                context,
-                rampStartPercent,
-                rampEndPercent,
-                rampSeconds
-            )
-
-            true
-        }
-
-        Function("canScheduleExactAlarms") {
-            AlarmScheduler.canScheduleExact(context)
-        }
-
-        Function("getStatus") {
-
-            val nm = context.getSystemService(
-                NotificationManager::class.java
-            )
-
-            mapOf(
-                "androidVersion" to Build.VERSION.RELEASE,
-                "sdk" to Build.VERSION.SDK_INT,
-                "brand" to Build.BRAND,
-                "model" to Build.MODEL,
-
-                "exactAlarmsAllowed" to
-                    AlarmScheduler.canScheduleExact(context),
-
-                "notificationsAllowed" to
-                    nm.areNotificationsEnabled(),
-
-                "fullScreenAllowed" to
-                    (Build.VERSION.SDK_INT < 34 ||
-                        nm.canUseFullScreenIntent()),
-
-                "scheduled" to AlarmStore.all(context).map {
-                    (id, at) ->
-                    mapOf(
-                        "id" to id,
-                        "at" to at.toDouble()
-                    )
-                }
-            )
-        }
-
-        Function("openExactAlarmSettings") {
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-
-                context.startActivity(
-                    Intent(
-                        Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM
-                    ).apply {
-                        data = Uri.parse(
-                            "package:${context.packageName}"
-                        )
-
-                        addFlags(
-                            Intent.FLAG_ACTIVITY_NEW_TASK
-                        )
-                    }
-                )
-            }
-
-            true
-        }
-
-        Function("openFullScreenSettings") {
-
-            if (Build.VERSION.SDK_INT >= 34) {
-
-                context.startActivity(
-                    Intent(
-                        Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT
-                    ).apply {
-
-                        data = Uri.parse(
-                            "package:${context.packageName}"
-                        )
-
-                        addFlags(
-                            Intent.FLAG_ACTIVITY_NEW_TASK
-                        )
-                    }
-                )
-            }
-
-            true
-        }
-
-        AsyncFunction("scheduleTestAlarm") { timeMs: Double ->
-
-            AlarmScheduler.schedule(
-                context,
-                1001,
-                timeMs.toLong()
-            )
-        }
-
-        AsyncFunction("cancelTestAlarm") {
-
-            AlarmScheduler.cancel(context, 1001)
-
-            true
-        }
-
-        Function("readLog") {
-
-            AlarmEngineConfig.readLog(context).toString()
-        }
-
-        Function("clearLog") {
-
-            AlarmEngineConfig.clearLog(context)
-
-            true
-        }
+    Function("configure") { texts: Map<String, String>, values: Map<String, Double> ->
+      AlarmStore.configure(context, texts, values)
+      // If the app was closed while ringing, the phone's own volume is put back now.
+      if (AlarmStore.ring(context) == null) AlarmRingingService.restoreVolume(context)
     }
+    Function("sync") { alarms: String -> AlarmScheduler.sync(context, alarms) }
+    Function("facts") { -> AlarmStore.facts(context) }
+    Function("acknowledge") { seq: Double -> AlarmStore.acknowledge(context, seq.toLong()) }
+    Function("stop") { -> AlarmActions.stop(context) }
+    Function("snooze") { _: String, until: Double -> AlarmActions.snooze(context, until.toLong()) }
+    Function("missionInput") { -> AlarmRingingService.missionInput(context) }
+
+    Function("status") { ->
+      val audio = context.getSystemService(AudioManager::class.java)
+      val notifications = context.getSystemService(NotificationManager::class.java)
+      mapOf(
+        "exact" to AlarmScheduler.canBeExact(context),
+        "fullScreen" to (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || notifications.canUseFullScreenIntent()),
+        "volumePercent" to
+          audio.getStreamVolume(AudioManager.STREAM_ALARM) * 100 / audio.getStreamMaxVolume(AudioManager.STREAM_ALARM).coerceAtLeast(1),
+      )
+    }
+
+    Function("request") { kind: String ->
+      val self = Uri.parse("package:${context.packageName}")
+      val intent = when {
+        kind == "exact" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+          Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, self)
+        kind == "fullScreen" && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE ->
+          Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, self)
+        kind == "volume" -> Intent(Settings.ACTION_SOUND_SETTINGS)
+        else -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, self)
+      }
+      open(intent)
+    }
+
+    Function("isUnlocked") { -> !context.getSystemService(KeyguardManager::class.java).isKeyguardLocked }
+
+    Function("clear") { ->
+      AlarmStore.alarms(context).forEach { AlarmScheduler.cancel(context, it.id) }
+      AlarmActions.stop(context)
+      AlarmStore.clear(context)
+    }
+  }
+
+  private fun open(intent: Intent) {
+    try {
+      context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: Exception) {
+      context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+  }
 }

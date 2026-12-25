@@ -172,9 +172,9 @@ interface AlarmKitModule {
   facts(): string;
   acknowledge(seq: number): void;
   ringingIds(): string[];
-  stop(alarmId: string): void;
+  stop(alarmId: string): Promise<void>;
   snooze(alarm: string, until: number, texts: Record<string, string>): Promise<void>;
-  clear(): void;
+  clear(): Promise<void>;
 }
 interface LifecycleModule {
   steadyClock(): number;
@@ -198,7 +198,7 @@ function iphonePorts(): Pick<NativePorts, 'alarm' | 'session'> {
     acknowledge: async (seq) => kit?.acknowledge(seq),
     ringingIds: async () => kit?.ringingIds() ?? [],
     startSound: () => undefined,
-    stop: async (id) => kit?.stop(id),
+    stop: async (id) => { await kit?.stop(id); },
     snooze: async (item, until) => kit?.snooze(JSON.stringify(item), until, texts),
     missionInput: () => undefined,
     status: async () => ({ allowed: kit?.allowed() ?? false, exact: true, fullScreen: true, volumePercent: null }),
@@ -208,7 +208,7 @@ function iphonePorts(): Pick<NativePorts, 'alarm' | 'session'> {
       if (!(await kit?.requestPermission())) await Linking.openSettings();
     },
     previewSound,
-    clear: async () => kit?.clear(),
+    clear: async () => { await kit?.clear(); },
   };
   const session: SessionPort = {
     platform: 'iphone',
