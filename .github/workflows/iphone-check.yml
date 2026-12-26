@@ -1,0 +1,28 @@
+name: iPhone Build Check
+
+# Mac minutes cost more than Linux minutes, so this runs only when started by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: APP_VARIANT=dev npx expo prebuild --platform ios --clean
+      - name: Build for the simulator (no signing)
+        run: |
+          cd ios
+          WORKSPACE=$(ls -d *.xcworkspace)
+          xcodebuild -workspace "$WORKSPACE" -scheme "${WORKSPACE%.xcworkspace}" \
+            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build

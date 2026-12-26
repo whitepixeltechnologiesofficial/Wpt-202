@@ -1,10 +1,37 @@
-# WPT 202
+# WPT 202 - A
 
-## Development requirements
+Put your phone down: focus by day grows flowers, phone-free nights collect stars, and a mission alarm
+gets you up. Everything stays on the phone. There is no server, no account and no Supabase.
 
-- Node.js 24 (`.nvmrc`)
+## Start
 
-On Windows, `npm ci` builds `better-sqlite3`. Install Visual Studio Build Tools with the **Desktop development with C++** workload before installing dependencies.
+- Node.js 24 (`.nvmrc`), then `npm ci`
+- `npm run build:preview` makes the playable web preview in `dist-preview/`
+- `npm run ios` builds on an iPhone (Mac with Xcode 26, iOS 26 or newer)
+- `npm run android` builds on an Android phone (Android Studio, Android 10 or newer)
+
+Expo Go cannot run this app, because it has its own phone code (`modules/`).
+On Windows, `npm ci` builds `better-sqlite3`: install Visual Studio Build Tools with **Desktop development with C++** first.
+
+## Where things are
+
+| Folder | What |
+| --- | --- |
+| `config/rules.ts` | Every number and on/off switch from the PRD |
+| `config/app.ts` | App name, app IDs, support email |
+| `src/text/en.ts` | Every word the user sees |
+| `src/domain` | The rules: focus, night, score, streaks, alarms, missions |
+| `src/data` | The database on the phone |
+| `src/services` | Joins rules, data and phone |
+| `src/app`, `src/ui` | Screens and the garden drawing |
+| `modules` | Android (Kotlin) and iPhone (Swift) code |
+| `site` | Landing page, privacy policy, terms |
+
+## Not connected yet
+
+- **Ads:** the rules are built and tested, the ad slot stays hidden until there is an AdMob account.
+- **Crash reports:** need a Sentry account.
+- **To tune on real phones:** `shakeStrengthThreshold` and the low-volume limits in `config/rules.ts`.
 
 ## Checks
 
@@ -13,8 +40,9 @@ Run these commands locally:
 - `npm run typecheck` checks TypeScript without emitting files.
 - `npm run lint` runs ESLint and fails on warnings or errors.
 - `npm test` runs the Jest test suite.
+- `npm run test:garden`, `npm run test:text` and `npm run check:text` check the drawing and the words.
 
-Native changes: run Android Debug Build on your branch before merging.
+Native changes: run **Android Debug Build** and **iPhone Build Check** on your branch before merging.
 
 The **PR CI** workflow runs for pull requests targeting `main` when they are opened, synchronized, reopened, or marked ready for review. Typecheck, lint, and tests must all pass before merging. Merge queue (`merge_group`) is not used because it is unavailable for private repositories on the GitHub Free plan.
 
