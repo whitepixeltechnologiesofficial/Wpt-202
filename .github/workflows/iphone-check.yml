@@ -27,5 +27,13 @@ jobs:
           cd ios
           WORKSPACE=$(ls -d *.xcworkspace)
           xcodebuild -workspace "$WORKSPACE" -scheme "${WORKSPACE%.xcworkspace}" \
-            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build
+            -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Open the app on a simulator
+        run: scripts/smoke/iphone.sh ios/build/Build/Products/Release-iphonesimulator/*.app in.whitepixeltechnologies.wpt202a.dev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-picture-${{ github.run_number }}
+          path: smoke-*.png
+          retention-days: 14

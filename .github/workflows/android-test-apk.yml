@@ -33,3 +33,21 @@ jobs:
           name: wpt202a-dev-test-${{ github.run_number }}
           path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 14
+      - name: Allow the emulator to use hardware speed-up
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Use the app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: python3 scripts/smoke/android.py android/app/build/outputs/apk/release/app-release.apk in.whitepixeltechnologies.wpt202a.dev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-pictures-${{ github.run_number }}
+          path: smoke-*.png
+          retention-days: 14
