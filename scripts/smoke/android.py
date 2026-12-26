@@ -150,7 +150,7 @@ for problem in range(2):
     if problem == 0:
         step("mission")
     for digit in answer:
-        tap(f"Number {digit}|{digit}")
+        tap(f"Number {digit}")  # not the plain digit: the answer box shows that too
     tap("Check")
 time.sleep(4)
 if "AlarmRingingService" in adb("shell", "dumpsys", "activity", "services", APP):
