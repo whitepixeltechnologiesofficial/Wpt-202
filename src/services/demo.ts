@@ -94,5 +94,10 @@ export const fillSample = (): Promise<void> =>
     await setBlockList(db, 'focus', ['preview.social', 'preview.video', 'preview.clips', 'preview.games']);
     if ((await listAlarms(db)).length === 0) return;
     // The sample's last night is this morning; keep the preview clock after it.
-    if (clock.now() < ms(`${last}T07:05:00`)) clock.setOffset(clock.offset() + ms(`${last}T07:05:00`) - clock.now());
+    const after = ms(`${last}T07:05:00`);
+    if (clock.now() < after) {
+      // Alarms in the skipped time are not rung afterwards.
+      await setFlag(db, 'alarmsCheckedAt', String(after));
+      clock.setOffset(clock.offset() + after - clock.now());
+    }
   });
