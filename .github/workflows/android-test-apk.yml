@@ -2,6 +2,9 @@ name: Android Test APK
 
 on:
   workflow_dispatch:
+  # A new workflow can be started by hand only once it is on main, so this branch starts it itself.
+  push:
+    branches: [claude/wpt-202-a-full-build]
 
 permissions:
   contents: read
