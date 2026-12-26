@@ -10,6 +10,7 @@ import { AppText, Card, LinkButton, Screen, SecondaryButton } from '../../ui/com
 import { clockText } from '../../ui/format';
 import { useApp } from '../../ui/hooks/useApp';
 import { MathsMission } from '../../ui/mission/MathsMission';
+import { recall, remember } from '../../ui/mission/progress';
 import { ShakeMission } from '../../ui/mission/ShakeMission';
 import { spacing } from '../../ui/theme';
 import { showProblem } from '../(tabs)/alarms';
@@ -20,7 +21,8 @@ export default function MissionScreen() {
   const ring = app.ring;
   // What was true when the mission opened stays on screen until it closes.
   const [protectedAlarm] = useState(() => (ring ? null : pendingChange()));
-  const [useMaths, setUseMaths] = useState(false);
+  const progressKey = ring ? `ring ${ring.id}` : null;
+  const [useMaths, setUseMaths] = useState(() => recall(progressKey, 'switched to maths', () => false));
   const finished = useRef(false);
 
   const leave = useCallback(() => (router.canGoBack() ? router.back() : router.replace('/alarms')), [router]);
@@ -74,9 +76,17 @@ export default function MissionScreen() {
       {protectedAlarm ? <Card><AppText>{t('alarm.protectedChange')}</AppText></Card> : null}
       {ring?.state === 'owed' ? <Card><AppText>{t('mission.owed')}</AppText></Card> : null}
       {shake ? (
-        <ShakeMission total={level} onDone={done} onMaths={() => setUseMaths(true)} />
+        <ShakeMission
+          progressKey={progressKey}
+          total={level}
+          onDone={done}
+          onMaths={() => {
+            remember(progressKey, 'switched to maths', true);
+            setUseMaths(true);
+          }}
+        />
       ) : (
-        <MathsMission level={useMaths ? fallback.level : level} count={useMaths ? fallback.count : count} onDone={done} />
+        <MathsMission progressKey={progressKey} level={useMaths ? fallback.level : level} count={useMaths ? fallback.count : count} onDone={done} />
       )}
       {snoozeHere && ring ? <SecondaryButton label={t('alarmRinging.snooze', { count: rules.alarms.snoozeCount - ring.snoozes })} onPress={() => void snoozeAlarm()} /> : null}
       {ring?.state === 'owed' ? <LinkButton tone="muted" label={t('mission.skip')} onPress={() => void skipOwedMission()} /> : null}

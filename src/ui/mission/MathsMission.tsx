@@ -10,14 +10,15 @@ import { t } from '../../text';
 import { AppText, PrimaryButton } from '../components';
 import { useReduceMotion } from '../hooks/useReduceMotion';
 import { fontFamilies, radius, spacing, useTheme } from '../theme';
+import { recall, remember } from './progress';
 
 const ROWS = [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['clear', '0', 'back']];
 const MAX_DIGITS = 5;
 
-export function MathsMission({ level, count, onDone }: { level: number; count: number; onDone: () => void }) {
+export function MathsMission({ progressKey, level, count, onDone }: { progressKey: string | null; level: number; count: number; onDone: () => void }) {
   const { colors } = useTheme();
   const reduceMotion = useReduceMotion();
-  const [state, setState] = useState(() => startMaths(level, count, Math.random));
+  const [state, setState] = useState(() => recall(progressKey, `maths ${level} ${count}`, () => startMaths(level, count, Math.random)));
   const [answer, setAnswer] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [shift] = useState(() => new Animated.Value(0));
@@ -43,6 +44,7 @@ export function MathsMission({ level, count, onDone }: { level: number; count: n
       }
     } else void haptic('light');
     setState(next);
+    remember(progressKey, `maths ${level} ${count}`, next);
     if (next.done) onDone();
   };
 

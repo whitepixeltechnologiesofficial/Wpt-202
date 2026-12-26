@@ -136,6 +136,13 @@ step("alarm over the lock screen")
 print("sound is playing:", "USAGE_ALARM" in adb("shell", "dumpsys", "audio"))
 
 tap("Start mission")
+first = wait(r"\d+ [+×] \d+( \+ \d+)?", 60)[0]
+time.sleep(6)
+again = wait(r"\d+ [+×] \d+( \+ \d+)?", 60)[0]
+print("activity events:", adb("shell", "logcat -d -b events | grep -E 'wm_(create|relaunch|destroy|restart|finish)' | grep wpt202a | tail -12"))
+if first != again:
+    fail(f"the sum changed by itself: {first}, then {again}")
+print("ok  the sum stays the same")
 for problem in range(2):
     sum_text = wait(r"\d+ [+×] \d+( \+ \d+)?", 60)[0]
     answer = str(eval(sum_text.replace("×", "*")))  # digits and signs only, checked by the pattern

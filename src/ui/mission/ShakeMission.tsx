@@ -10,13 +10,15 @@ import { t } from '../../text';
 import { AppText, LinkButton } from '../components';
 import { Ring } from '../garden/Garden';
 import { fontFamilies, spacing } from '../theme';
+import { recall, remember } from './progress';
 
 const READ_EVERY_MS = 40;
 
-export function ShakeMission({ total, onDone, onMaths }: { total: number; onDone: () => void; onMaths: () => void }) {
-  const [count, setCount] = useState(0);
+export function ShakeMission({ progressKey, total, onDone, onMaths }: { progressKey: string | null; total: number; onDone: () => void; onMaths: () => void }) {
+  const [start] = useState(() => recall(progressKey, 'shakes', newShakeState));
+  const [count, setCount] = useState(start.count);
   const [available, setAvailable] = useState(true);
-  const state = useRef(newShakeState());
+  const state = useRef(start);
   const finished = useRef(false);
 
   useEffect(() => {
@@ -31,6 +33,7 @@ export function ShakeMission({ total, onDone, onMaths }: { total: number; onDone
         const before = state.current.count;
         state.current = feedShake(state.current, Math.hypot(x, y, z), Date.now(), rules.alarms.shakeStrengthThreshold, rules.alarms.shakeMinimumGapMs);
         if (state.current.count === before) return;
+        remember(progressKey, 'shakes', state.current);
         missionInput();
         void haptic('light');
         setCount(state.current.count);
@@ -44,7 +47,7 @@ export function ShakeMission({ total, onDone, onMaths }: { total: number; onDone
       active = false;
       subscription?.remove();
     };
-  }, [total, onDone]);
+  }, [progressKey, total, onDone]);
 
   return (
     <View style={{ alignItems: 'center', gap: spacing.xl }}>
